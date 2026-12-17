@@ -1,6 +1,5 @@
 package dtos
 
-
 type RegisterRequestDTO struct {
 	FirstName   string  `json:"first_name" binding:"required,min=2,max=100"`
 	LastName    string  `json:"last_name" binding:"required,min=1,max=100"`
@@ -37,19 +36,27 @@ type VerifyEmailRequestDTO struct {
 }
 
 type TokenResponseDTO struct {
-	AccessToken  string    `json:"access_token"`
-	RefreshToken string    `json:"refresh_token"`
+	AccessToken  string `json:"access_token"`
+	RefreshToken string `json:"refresh_token"`
 }
 
-type LoginResponseDTO  struct {
-	AccessToken  string    `json:"access_token"`
-	RefreshToken string    `json:"refresh_token"`
+type LoginResponseDTO struct {
+	AccessToken  string               `json:"access_token"`
+	RefreshToken string               `json:"refresh_token"`
 	User         AuthenticatedUserDTO `json:"user"`
 }
 
 type AuthenticatedUserDTO struct {
-	ID    uint   `json:"id"`
-	Email string `json:"email"`
+	ID          uint      `json:"id"`
+	Email       string    `json:"email"`
+	Roles       []RoleDTO `json:"roles"`
+}
+
+type RoleDTO struct {
+	ID          uint   `json:"id"`
+	Name        string `json:"name"`
+	Type        string `json:"type"`
+	Description string `json:"description"`
 }
 
 type RegisterResponseDTO struct {
@@ -57,7 +64,7 @@ type RegisterResponseDTO struct {
 }
 
 type RefreshTokenResponseDTO struct {
-	Message string `json:"message"`
+	Message string           `json:"message"`
 	Tokens  TokenResponseDTO `json:"tokens"`
 }
 
@@ -78,14 +85,14 @@ type VerifyEmailResponseDTO struct {
 }
 
 type ResendVerificationRequestDTO struct {
-    Email string `json:"email" binding:"required,email"`
+	Email string `json:"email" binding:"required,email"`
 }
 
 type DeviceInfo struct {
-    DeviceName      string `json:"device_name"`
-    DeviceType      string `json:"device_type"`
-    Browser         string `json:"browser"`
-    OperatingSystem string `json:"operating_system"`
-    IPAddress       string `json:"ip_address"`
-    UserAgent       string `json:"user_agent"`
+	DeviceName      string `json:"device_name"`
+	DeviceType      string `json:"device_type"`
+	Browser         string `json:"browser"`
+	OperatingSystem string `json:"operating_system"`
+	IPAddress       string `json:"ip_address"`
+	UserAgent       string `json:"user_agent"`
 }
