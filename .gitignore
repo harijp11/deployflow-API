@@ -92,3 +92,4 @@ coverage/
 #=====
 # migration 
 migration.bat
+seeder.bat
