@@ -23,6 +23,8 @@ services:
       USER_SERVICE_URL: http://user-service:8082
     ports:
       - "8081:8081"
+    volumes:
+      - ./auth-service/seeders:/seeders      
     depends_on:
       - postgres
     restart: unless-stopped
@@ -35,6 +37,8 @@ services:
       - ./user-service/.env
     ports:
       - "8082:8082"
+    volumes:
+      - ./user-service/seeders:/seeders  
     depends_on:
       - postgres
     restart: unless-stopped
