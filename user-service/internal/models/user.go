@@ -8,6 +8,7 @@ type User struct {
 	FirstName      string    `gorm:"type:varchar(100);not null" json:"first_name"`
 	LastName       string    `gorm:"type:varchar(100);not null" json:"last_name"`
 	Email          string    `gorm:"type:varchar(255);not null;uniqueIndex" json:"email"`
+	Status         string    `gorm:"type:varchar(20);not null;default:active" json:"status"`
 	CompanyName    *string   `gorm:"type:varchar(255)" json:"company_name"`
 	PhoneNumber    *string   `gorm:"type:varchar(20)" json:"phone_number"`
 	CreatedAt      time.Time `gorm:"not null;autoCreateTime" json:"created_at"`

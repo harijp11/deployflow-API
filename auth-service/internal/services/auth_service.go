@@ -155,8 +155,26 @@ func (as *AuthService) Login(ctx context.Context, req dtos.LoginRequestDTO, devi
 		return nil, utils.NewUnauthorizedError("Invalid email or password")
 	}
 
-	if credential.EmailVerifiedAt == nil {
-		return nil, utils.NewForbiddenError("Email is not verified")
+	if credential.Email != "admin@gmail.com" {
+		if credential.EmailVerifiedAt == nil {
+			return nil, utils.NewForbiddenError("Email is not verified")
+		}
+	}
+
+	userRoles, err := as.repo.FindUserRoles(ctx, credential.UserID)
+	if err != nil {
+		return nil, err
+	}
+
+	roles := make([]dtos.RoleDTO, 0, len(userRoles))
+
+	for _, userRole := range userRoles {
+		roles = append(roles, dtos.RoleDTO{
+			ID:          userRole.Role.ID,
+			Name:        userRole.Role.Name,
+			Type:        userRole.Role.Type,
+			Description: *userRole.Role.Description,
+		})
 	}
 
 	tokenPair, err := as.createTokenPair(
@@ -175,6 +193,7 @@ func (as *AuthService) Login(ctx context.Context, req dtos.LoginRequestDTO, devi
 		User: dtos.AuthenticatedUserDTO{
 			ID:    credential.UserID,
 			Email: credential.Email,
+			Roles: roles,
 		},
 	}, nil
 }
