@@ -15,6 +15,7 @@ type AuthRepository interface {
 	CreateCredential(ctx context.Context, credential *models.Credential) error
 	FindCredentialByEmail(ctx context.Context, email string) (*models.Credential, error)
 	FindCredentialByID(ctx context.Context, credentialID uint) (*models.Credential, error)
+	FindUserRoles(ctx context.Context, userID uint) ([]models.UserRole, error)
 	UpdateCredential(ctx context.Context, credential *models.Credential) error
 
 	FindRegistrationIntentByEmail(ctx context.Context, email string) (*models.RegistrationIntent, error)
@@ -87,6 +88,22 @@ func (repo *authRepository) FindCredentialByID(ctx context.Context, credentialID
 
 	
 	return &credential, nil
+}
+
+func (repo *authRepository) FindUserRoles(ctx context.Context, userID uint) ([]models.UserRole, error) {
+
+    var userRoles []models.UserRole
+
+    err := repo.db.WithContext(ctx).
+        Preload("Role").
+        Where("user_id = ?", userID).
+        Find(&userRoles).Error
+
+    if err != nil {
+        return nil, err
+    }
+
+    return userRoles, nil
 }
 
 func (repo *authRepository) UpdateCredential(ctx context.Context, credential *models.Credential) error {

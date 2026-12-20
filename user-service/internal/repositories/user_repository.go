@@ -23,11 +23,7 @@ func NewUserRepository(db *gorm.DB) UserRepository {
     return &userRepository{db: db}
 }
 
-func (repo *userRepository) CreateOrGetByRegistrationID(
-    ctx context.Context,
-    registrationID string,
-    user *models.User,
-) (uint, error) {
+func (repo *userRepository) CreateOrGetByRegistrationID(ctx context.Context, registrationID string, user *models.User) (uint, error) {
     user.RegistrationID = registrationID
 
     err := repo.db.WithContext(ctx).
@@ -54,10 +50,7 @@ func (repo *userRepository) CreateOrGetByRegistrationID(
     return existingUser.ID, nil
 }
 
-func (repo *userRepository) FindByID(
-    ctx context.Context,
-    userID uint,
-) (*models.User, error) {
+func (repo *userRepository) FindByID(ctx context.Context, userID uint) (*models.User, error) {
     var user models.User
 
     if err := repo.db.WithContext(ctx).
@@ -68,10 +61,7 @@ func (repo *userRepository) FindByID(
     return &user, nil
 }
 
-func (repo *userRepository) FindByEmail(
-    ctx context.Context,
-    email string,
-) (*models.User, error) {
+func (repo *userRepository) FindByEmail(ctx context.Context, email string) (*models.User, error) {
     var user models.User
 
     if err := repo.db.WithContext(ctx).
